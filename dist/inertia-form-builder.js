@@ -4044,13 +4044,13 @@ const Ad = { key: 0 }, Rd = ["id"], Pn = /* @__PURE__ */ Xe({
           }, () => [
             ct(de(Ir), {
               type: "submit",
-              loading: e.schema.form.processing
+              disabled: e.schema.form.processing
             }, {
               default: xe(() => [
                 qe(he(e.submit), 1)
               ]),
               _: 1
-            }, 8, ["loading"])
+            }, 8, ["disabled"])
           ])
         ])
       ])
