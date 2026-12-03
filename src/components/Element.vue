@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 // @ts-ignore - gooey types use unresolved path aliases
 import { FieldError, Label, Alert, AlertDescription, Button } from '@codinglabsau/gooey'
+import { isFieldsetConfig } from '@/composables/useSchema'
 import type { Alert as AlertType, Element, Fieldset, Form } from '@/composables/useSchema'
 
 type EventHandler = (form: Form, name: string) => void
@@ -39,7 +40,7 @@ const parsedFieldset = computed(() => {
 
   const fields: Array<{ key: string; formKey: string }> = []
   for (const [key, value] of Object.entries(fieldset)) {
-    const formKey = value && typeof value === 'object' && value.model ? value.model : key
+    const formKey = isFieldsetConfig(value) && value.model ? value.model : key
     fields.push({ key, formKey })
   }
   return fields

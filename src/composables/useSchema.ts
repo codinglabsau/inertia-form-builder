@@ -82,7 +82,7 @@ const randomStringGenerator = (length: number): string => {
 }
 
 /** A `{ model?, value? }` config object, as opposed to a raw value such as an array or plain object */
-const isFieldsetConfig = (value: any): value is { model?: string; value?: any } =>
+export const isFieldsetConfig = (value: any): value is { model?: string; value?: any } =>
   !!value &&
   typeof value === 'object' &&
   !Array.isArray(value) &&
