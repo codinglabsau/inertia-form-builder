@@ -51,6 +51,11 @@ type Alert = {
     externalAction?: boolean;
     visible?: Function;
 };
+/** A `{ model?, value? }` config object, as opposed to a raw value such as an array or plain object */
+export declare const isFieldsetConfig: (value: any) => value is {
+    model?: string;
+    value?: any;
+};
 export declare const mapElements: (elements: ElementMap) => Element[];
 /**
  * Creates a reactive form schema from element definitions.

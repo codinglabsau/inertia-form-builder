@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [2.2.1] - 2026-12-03
+### Fixed
+- Array and plain-object fieldset values are kept as-is again, instead of becoming `null`.
+- An element's `description` is forwarded to components that declare a `description` prop (such as `Section`), so it renders again.
+
 ## [2.2.0] - 2026-07-16
 ### Added
 - `description` config key on form elements — muted helper text rendered directly under the input, above any alert or validation error. Honours newlines and sets a `{id}-description` id for `aria-describedby` wiring. Ignored on nested Grid/Section elements (use Section's own `description` prop there).
