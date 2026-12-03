@@ -6,7 +6,7 @@ import FormBuilder from '../FormBuilder.vue'
 // Mock gooey Button
 vi.mock('@codinglabsau/gooey', () => ({
   Button: defineComponent({
-    props: ['type', 'loading'],
+    props: ['type'],
     setup(_, { slots }) {
       return () => h('button', { type: 'submit' }, slots.default?.())
     },
@@ -116,6 +116,27 @@ describe('FormBuilder', () => {
       })
 
       expect(wrapper.find('button').text()).toBe('Create')
+    })
+
+    it('disables the submit button while the form is processing', () => {
+      const schema = createMockSchema({ name: MockInput })
+      schema.form.processing = true
+
+      const wrapper = mount(FormBuilder, {
+        props: { schema },
+      })
+
+      expect(wrapper.find('button').attributes('disabled')).toBeDefined()
+    })
+
+    it('enables the submit button when the form is idle', () => {
+      const schema = createMockSchema({ name: MockInput })
+
+      const wrapper = mount(FormBuilder, {
+        props: { schema },
+      })
+
+      expect(wrapper.find('button').attributes('disabled')).toBeUndefined()
     })
   })
 

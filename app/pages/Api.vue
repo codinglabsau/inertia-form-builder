@@ -330,7 +330,7 @@ const formBuilderCode = `<template>
 
       <!-- #actions slot — replace the submit button area -->
       <template #actions="{ form }">
-        <Button type="submit" :loading="form.processing">Save</Button>
+        <Button type="submit" :disabled="form.processing">Save</Button>
         <Button variant="outline" @click="form.reset()">Reset</Button>
       </template>
 
@@ -338,7 +338,7 @@ const formBuilderCode = `<template>
       <template #actions-wrapper="{ form }">
         <div class="flex justify-between">
           <Button variant="destructive">Delete</Button>
-          <Button type="submit" :loading="form.processing">Save</Button>
+          <Button type="submit" :disabled="form.processing">Save</Button>
         </div>
       </template>
     </FormBuilder>

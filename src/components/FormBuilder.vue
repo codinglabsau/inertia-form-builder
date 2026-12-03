@@ -37,7 +37,7 @@ const elements = computed<ElementType[]>(() => {
     <slot name="actions-wrapper" :form="schema.form">
       <div class="flex justify-end gap-2">
         <slot name="actions" :form="schema.form">
-          <Button type="submit" :loading="schema.form.processing">
+          <Button type="submit" :disabled="schema.form.processing">
             {{ submit }}
           </Button>
         </slot>

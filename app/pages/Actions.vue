@@ -7,7 +7,7 @@ import CodeBlock from '../components/CodeBlock.vue'
 const actionsSlotCode = `<FormBuilder :schema="schema">
   <template #actions="{ form }">
     <div class="flex gap-2">
-      <Button type="submit" :loading="form.processing">Save</Button>
+      <Button type="submit" :disabled="form.processing">Save</Button>
       <Button type="button" variant="outline" @click="form.reset()">Reset</Button>
     </div>
   </template>
@@ -54,7 +54,7 @@ const submit = () => alert('submitted')
               <FormBuilder :schema="actionsSchema">
                 <template #actions="{ form }">
                   <div class="flex gap-2">
-                    <Button type="submit" :loading="form.processing"> Save </Button>
+                    <Button type="submit" :disabled="form.processing"> Save </Button>
 
                     <Button type="button" variant="outline" @click="form.reset()"> Reset </Button>
                   </div>
@@ -91,7 +91,7 @@ const submit = () => alert('submitted')
               <FormBuilder :schema="actionsWrapperSchema">
                 <template #actions-wrapper="{ form }">
                   <div class="flex gap-2">
-                    <Button type="submit" :loading="form.processing"> Save </Button>
+                    <Button type="submit" :disabled="form.processing"> Save </Button>
 
                     <Button type="button" variant="outline" @click="form.reset()"> Reset </Button>
                   </div>
