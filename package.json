@@ -7,8 +7,10 @@
   ],
   "main": "./dist/inertia-form-builder.umd.cjs",
   "module": "./dist/inertia-form-builder.js",
+  "types": "./dist/types/index.d.ts",
   "exports": {
     ".": {
+      "types": "./dist/types/index.d.ts",
       "import": "./dist/inertia-form-builder.js",
       "require": "./dist/inertia-form-builder.umd.cjs"
     }
