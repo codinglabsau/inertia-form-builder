@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [2.3.1] - 2026-12-09
+### Fixed
+- TypeScript now finds the package's type declarations on its own. `package.json` points at them through a `types` field and an `exports` `types` condition, so the `tsconfig` `paths` workaround is no longer needed.
+
 ## [2.3.0] - 2026-12-09
 ### Added
 - Inertia 3 support. Precognition (`useSchema('post', url, elements)`) now uses the precognitive form built into Inertia's own `useForm` (Inertia 2.3 and later), so `laravel-precognition-vue-inertia` is no longer needed and can be uninstalled.
