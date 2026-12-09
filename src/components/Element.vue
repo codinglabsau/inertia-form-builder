@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 // @ts-ignore - gooey types use unresolved path aliases
 import { FieldError, Label, Alert, AlertDescription, Button } from '@codinglabsau/gooey'
-import { isFieldsetConfig } from '@/composables/useSchema'
+import { declaredProps, isFieldsetConfig } from '@/composables/useSchema'
 import type { Alert as AlertType, Element, Fieldset, Form } from '@/composables/useSchema'
 
 type EventHandler = (form: Form, name: string) => void
@@ -64,7 +64,7 @@ const models = computed(() => {
 // Configure component props
 const computedProps = computed(() => {
   const definition = props.element.definition
-  const expectedProps = definition.component?.props
+  const expectedProps = declaredProps(definition.component)
   const result: Record<string, any> = {}
 
   // Only add if component declares the prop — used for internal props that conflict
@@ -103,7 +103,7 @@ const computedProps = computed(() => {
       key !== 'events' &&
       key !== 'description'
     ) {
-      const val = definition[key]
+      const val = (definition as Record<string, any>)[key]
       if (key === 'label' && (val === false || val === null || val === '')) continue
 
       // Dev-only: warn when a top-level key is neither a recognised config key nor a
@@ -194,7 +194,7 @@ const isNested = computed(() => !!props.element.definition.schema)
 
 // Components that declare a `description` prop (e.g. Section) render it themselves.
 const componentRendersDescription = computed(
-  () => !!props.element.definition.component?.props?.hasOwnProperty('description'),
+  () => !!declaredProps(props.element.definition.component)?.hasOwnProperty('description'),
 )
 
 // Muted helper text rendered directly under the input. Suppressed for nested

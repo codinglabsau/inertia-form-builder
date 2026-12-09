@@ -8,6 +8,12 @@ export default defineConfig({
     environment: 'jsdom',
     globals: true,
     include: ['src/**/__tests__/*.spec.ts'],
+    typecheck: {
+      enabled: true,
+      checker: 'vue-tsc',
+      tsconfig: './tsconfig.vitest.json',
+      include: ['src/**/__tests__/*.test-d.ts'],
+    },
   },
   resolve: {
     alias: {

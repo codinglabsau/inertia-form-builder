@@ -277,4 +277,20 @@ describe('mapElements', () => {
     expect(elements[0].definition.value).toBe('test')
     expect(elements[0].definition.label).toBe('Name')
   })
+
+  it('maps a functional component directly', () => {
+    const FunctionalInput = () => h('input')
+
+    const elements = mapElements({ name: FunctionalInput })
+
+    expect(elements[0].definition.component).toBe(FunctionalInput)
+  })
+
+  it('maps a component without a setup function directly', () => {
+    const RenderInput = { render: () => h('input') }
+
+    const elements = mapElements({ name: RenderInput })
+
+    expect(elements[0].definition.component).toBe(RenderInput)
+  })
 })
