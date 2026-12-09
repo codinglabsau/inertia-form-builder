@@ -1,5 +1,4 @@
 import { type InertiaForm, useForm } from '@inertiajs/vue3'
-import { useForm as usePrecognitiveForm } from 'laravel-precognition-vue-inertia'
 import {
   computed,
   isRef,
@@ -176,7 +175,7 @@ const resolveElements = (input: ElementMapInput): ElementMap => {
  * // Function (reactive)
  * useSchema(() => ({ name: Input }))
  *
- * // Precognition — mirrors laravel-precognition-vue API
+ * // Precognition — uses Inertia's built-in precognitive form helper
  * useSchema('post', '/users', { name: Input })
  */
 export default function useSchema(
@@ -187,16 +186,14 @@ export default function useSchema(
   const isPrecognition = typeof methodOrElements === 'string'
 
   const input = isPrecognition ? (elementsInput ?? {}) : methodOrElements
-  const method = isPrecognition ? (methodOrElements as RequestMethod) : undefined
-  const url = isPrecognition ? urlOrNothing : undefined
-
-  // Resolve initial elements
-  const initialElements = resolveElements(input as ElementMapInput)
 
   // Create form with initial fields
-  const form = isPrecognition
-    ? usePrecognitiveForm(method, url, prepareFields(initialElements))
-    : useForm(prepareFields(initialElements))
+  const fields = prepareFields(resolveElements(input as ElementMapInput))
+  const form = (
+    isPrecognition
+      ? useForm(methodOrElements as RequestMethod, urlOrNothing as string, fields)
+      : useForm(fields)
+  ) as Form
 
   form._prefix = randomStringGenerator(6)
 

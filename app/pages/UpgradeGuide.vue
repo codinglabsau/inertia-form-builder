@@ -7,10 +7,9 @@ const updateDepsCode = `npm uninstall @codinglabsau/ui
 
 npm install @codinglabsau/gooey@^2.0.0
 npm install @codinglabsau/inertia-form-builder@^2.0.0
-npm install @inertiajs/vue3@^2.2.0
+npm install @inertiajs/vue3@^2.3.0
 
-# Optional: install precognition if you use it
-npm install laravel-precognition-vue-inertia@^0.7.2`
+# Precognition is built into Inertia 2.3+, so no extra package is needed`
 
 const importsBefore = `import { Input, Select, Textarea } from '@codinglabsau/ui'`
 const importsAfter = `import { Input, Select, Textarea } from '@codinglabsau/gooey'`
@@ -233,7 +232,7 @@ const schema = useSchema('post', '/users', {
             <tr>
               <td class="px-4 py-2"><code>@inertiajs/vue3 ^1.0</code></td>
 
-              <td class="px-4 py-2"><code>@inertiajs/vue3 ^2.2.0</code></td>
+              <td class="px-4 py-2"><code>@inertiajs/vue3 ^2.3.0</code></td>
             </tr>
 
             <tr>

@@ -4,7 +4,8 @@ import useSchema, { mapElements } from '../useSchema'
 
 // Mock Inertia's useForm - reactive so watch() triggers work
 vi.mock('@inertiajs/vue3', () => ({
-  useForm: vi.fn((initialData) => {
+  useForm: vi.fn((...args: any[]) => {
+    const initialData = args.length === 3 ? args[2] : args[0]
     const form = reactive({ ...initialData, errors: {}, processing: false }) as any
     form.data = () => {
       const result: Record<string, any> = {}
@@ -13,16 +14,6 @@ vi.mock('@inertiajs/vue3', () => ({
       }
       return result
     }
-    return form
-  }),
-}))
-
-// Mock Precognition's useForm
-vi.mock('laravel-precognition-vue-inertia', () => ({
-  useForm: vi.fn((method, url, initialData) => {
-    const form = { ...initialData, errors: {}, processing: false }
-    form.data = () => ({ ...initialData })
-    form.validate = vi.fn()
     return form
   }),
 }))
@@ -248,13 +239,11 @@ describe('useSchema', () => {
 
   describe('precognition support', () => {
     it('uses precognitive form when method and url are passed', async () => {
-      const { useForm: usePrecognitiveForm } = vi.mocked(
-        await import('laravel-precognition-vue-inertia'),
-      )
+      const { useForm } = vi.mocked(await import('@inertiajs/vue3'))
 
       useSchema('post', '/api/test', { name: MockInput })
 
-      expect(usePrecognitiveForm).toHaveBeenCalledWith('post', '/api/test', expect.any(Object))
+      expect(useForm).toHaveBeenCalledWith('post', '/api/test', { name: null })
     })
 
     it('uses standard form when no method is passed', async () => {

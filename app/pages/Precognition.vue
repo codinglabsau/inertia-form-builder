@@ -105,9 +105,9 @@ const debounceCode = `schema.form.setValidationTimeout(1000) // 1 second delay`
 
       <p class="mt-2 text-muted-foreground">
         Precognition validates form inputs in real-time as the user types or interacts, without
-        requiring full form submission. This package supports precognition using Laravel's
-        Precognition features via the generic
-        <code class="rounded bg-muted px-1">events</code> config.
+        requiring full form submission. This package uses the precognition support built into
+        Inertia's form helper (Inertia 2.3 and later), wired up via the generic
+        <code class="rounded bg-muted px-1">events</code> config. No extra package is needed.
       </p>
     </section>
 
@@ -130,14 +130,10 @@ const debounceCode = `schema.form.setValidationTimeout(1000) // 1 second delay`
       <div class="rounded-lg border bg-muted p-4">
         <p class="text-sm text-muted-foreground">
           Read the
-          <a
-            href="https://laravel.com/docs/11.x/precognition#using-vue"
-            target="_blank"
-            class="font-medium underline"
-          >
-            Laravel Precognition docs
+          <a href="https://inertiajs.com/forms" target="_blank" class="font-medium underline">
+            Inertia form helper docs
           </a>
-          to understand how the precognition form instance differs from Inertia's form helper.
+          for everything the precognitive form instance supports.
         </p>
       </div>
     </section>
