@@ -100,8 +100,8 @@ const schema = useSchema('post', '/endpoint', {
 ## Dependencies
 
 - Requires `@codinglabsau/gooey` component library for form inputs
-- Peer deps: `@inertiajs/vue3 ^2.2.0`, `vue ^3.2`
-- Optional peer dep: `laravel-precognition-vue-inertia` (only needed when using precognition)
+- Peer deps: `@inertiajs/vue3 ^2.3.0 || ^3.0.0`, `vue ^3.2`
+- Precognition uses Inertia's built-in `useForm(method, url, data)` (Inertia 2.3+); no extra package
 
 ## Code Style
 
