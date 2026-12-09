@@ -1,11 +1,18 @@
 import { type InertiaForm, useForm } from '@inertiajs/vue3'
 import { useForm as usePrecognitiveForm } from 'laravel-precognition-vue-inertia'
-import { computed, isRef, watch, type ComputedRef, type DefineComponent, type Ref } from 'vue'
+import {
+  computed,
+  isRef,
+  watch,
+  type Component as VueComponent,
+  type ComputedRef,
+  type Ref,
+} from 'vue'
 
 import CheckboxGroup from '../components/elements/CheckboxGroup.vue'
-import type Grid from '../components/elements/Grid.vue'
 
-type Component = DefineComponent<any, any, any> | typeof Grid | typeof CheckboxGroup
+/** Any Vue component, including generic `<script setup generic="T">` and functional components */
+type Component = VueComponent
 
 type RequestMethod = 'get' | 'post' | 'put' | 'patch' | 'delete'
 
@@ -33,7 +40,7 @@ type ElementDefinition = ElementConfig | Component
 
 type ElementMap = { [key: string]: ElementDefinition }
 
-type Element = { name: string; definition: ElementDefinition }
+type Element = { name: string; definition: ElementConfig }
 
 /** Fieldset maps component models to form fields. Values can be raw or object with model/value. */
 type Fieldset = {
@@ -56,13 +63,25 @@ type Alert = {
   visible?: Function
 }
 
+/** Config objects always carry a `component` key; anything else is a bare component */
+const isElementConfig = (definition: ElementDefinition): definition is ElementConfig =>
+  typeof definition === 'object' && definition !== null && 'component' in definition
+
+/** Normalises a bare component to `{ component }` so callers only deal with config objects */
+const toElementConfig = (definition: ElementDefinition): ElementConfig =>
+  isElementConfig(definition) ? definition : { component: definition }
+
+/** The props a component declares, whichever way it was defined */
+export const declaredProps = (component: Component): Record<string, unknown> | undefined =>
+  (component as { props?: Record<string, unknown> } | undefined)?.props
+
 /** Extracts field values from nested schemas (accumulates iteratively) */
 const extractNestedFields = (
   elements: ElementMap,
   result: Record<string, any> = {},
 ): Record<string, any> => {
   for (const key of Object.keys(elements)) {
-    const element = elements[key]
+    const element = toElementConfig(elements[key])
     if (element.schema) {
       extractNestedFields(element.schema, result)
     } else {
@@ -93,7 +112,7 @@ const prepareFields = (elements: ElementMap): Record<string, any> => {
   const result: Record<string, any> = {}
 
   for (const key of Object.keys(elements)) {
-    const element = elements[key]
+    const element = toElementConfig(elements[key])
 
     // Nested schema - extract recursively
     if (element.schema) {
@@ -108,7 +127,7 @@ const prepareFields = (elements: ElementMap): Record<string, any> => {
     }
 
     // Fieldset - map each field
-    const fieldset = element?.fieldset as Fieldset
+    const fieldset = element.fieldset as Fieldset
     if (fieldset) {
       for (const [fieldsetKey, fieldsetValue] of Object.entries(fieldset)) {
         if (isFieldsetConfig(fieldsetValue) && fieldsetValue.model) {
@@ -130,16 +149,10 @@ const prepareFields = (elements: ElementMap): Record<string, any> => {
 }
 
 export const mapElements = (elements: ElementMap): Element[] => {
-  return Object.entries(elements).map(([name, component]) => {
-    const definition = component.hasOwnProperty('setup')
-      ? { component: component as Component }
-      : component
-
-    return {
-      name,
-      definition,
-    }
-  })
+  return Object.entries(elements).map(([name, definition]) => ({
+    name,
+    definition: toElementConfig(definition),
+  }))
 }
 
 /** Resolves element map input to current value */
