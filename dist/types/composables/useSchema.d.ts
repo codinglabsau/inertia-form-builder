@@ -1,8 +1,8 @@
 import { type InertiaForm } from '@inertiajs/vue3';
-import { type ComputedRef, type DefineComponent, type Ref } from 'vue';
+import { type Component as VueComponent, type ComputedRef, type Ref } from 'vue';
 import CheckboxGroup from '../components/elements/CheckboxGroup.vue';
-import type Grid from '../components/elements/Grid.vue';
-type Component = DefineComponent<any, any, any> | typeof Grid | typeof CheckboxGroup;
+/** Any Vue component, including generic `<script setup generic="T">` and functional components */
+type Component = VueComponent;
 type RequestMethod = 'get' | 'post' | 'put' | 'patch' | 'delete';
 type Form = InertiaForm<any> & {
     _prefix: string;
@@ -29,7 +29,7 @@ type ElementMap = {
 };
 type Element = {
     name: string;
-    definition: ElementDefinition;
+    definition: ElementConfig;
 };
 /** Fieldset maps component models to form fields. Values can be raw or object with model/value. */
 type Fieldset = {
@@ -51,6 +51,8 @@ type Alert = {
     externalAction?: boolean;
     visible?: Function;
 };
+/** The props a component declares, whichever way it was defined */
+export declare const declaredProps: (component: Component) => Record<string, unknown> | undefined;
 /** A `{ model?, value? }` config object, as opposed to a raw value such as an array or plain object */
 export declare const isFieldsetConfig: (value: any) => value is {
     model?: string;
@@ -67,7 +69,7 @@ export declare const mapElements: (elements: ElementMap) => Element[];
  * // Function (reactive)
  * useSchema(() => ({ name: Input }))
  *
- * // Precognition — mirrors laravel-precognition-vue API
+ * // Precognition — uses Inertia's built-in precognitive form helper
  * useSchema('post', '/users', { name: Input })
  */
 export default function useSchema(methodOrElements?: RequestMethod | ElementMapInput, urlOrNothing?: string, elementsInput?: ElementMapInput): Schema;

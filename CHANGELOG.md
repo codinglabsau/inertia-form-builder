@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [2.3.0] - 2026-12-09
+### Added
+- Inertia 3 support. Precognition (`useSchema('post', url, elements)`) now uses the precognitive form built into Inertia's own `useForm` (Inertia 2.3 and later), so `laravel-precognition-vue-inertia` is no longer needed and can be uninstalled.
+
+### Changed
+- The `@inertiajs/vue3` peer range is now `^2.3.0 || ^3.0.0`, since 2.3 is the first release with built-in precognition.
+- The published bundle is about a tenth of its previous size: it no longer carries its own copy of the precognition client and its dependencies.
+
+### Fixed
+- Generic (`<script setup generic="T">`) and functional components are accepted in schemas, both bare and as `component`. Previously they failed to type-check.
+
 ## [2.2.2] - 2026-12-03
 ### Fixed
 - The default submit button is disabled while the form is processing, so a form can't be submitted twice. It passed a `loading` prop that gooey's `Button` doesn't have.
