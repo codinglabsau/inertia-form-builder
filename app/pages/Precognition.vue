@@ -133,12 +133,7 @@ const debounceCode = `schema.form.setValidationTimeout(1000) // 1 second delay`
           <a href="https://inertiajs.com/forms" target="_blank" class="font-medium underline">
             Inertia form helper docs
           </a>
-          for everything the precognitive form instance supports, such as
-          <code class="rounded bg-muted px-1">validate()</code>
-,
-          <code class="rounded bg-muted px-1">valid()</code>
- and
-          <code class="rounded bg-muted px-1">invalid()</code>.
+          for everything the precognitive form instance supports.
         </p>
       </div>
     </section>
