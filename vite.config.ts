@@ -16,8 +16,16 @@ export default defineConfig({
       name: 'inertia-form-builder',
       fileName: 'inertia-form-builder',
     },
-    rollupOptions: {
+    rolldownOptions: {
       external: ['vue', '@inertiajs/vue3', '@codinglabsau/gooey'],
+      output: {
+        // UMD global names script-tag consumers of earlier releases already rely on
+        globals: {
+          vue: 'vue',
+          '@inertiajs/vue3': 'vue3',
+          '@codinglabsau/gooey': 'gooey',
+        },
+      },
     },
     emptyOutDir: false,
   },
